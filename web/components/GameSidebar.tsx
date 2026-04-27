@@ -16,7 +16,7 @@ async function getLeagues(dbSlug: string): Promise<League[]> {
   const rows = await query<League>(`
     SELECT
       t.league_name,
-      COALESCE(t.league_logo_url, t.logo_url) AS logo,
+      MIN(COALESCE(t.league_logo_url, t.logo_url)) AS logo,
       MIN(t.tier) AS tier,
       SUM((SELECT COUNT(*) FROM match m WHERE m.tournament_id = t.id AND m.status = 'running')) AS live_count,
       (
