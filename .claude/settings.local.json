@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:api.pandascore.co)",
+      "Bash(curl -s \"https://api.pandascore.co/csgo/tournaments/running?per_page=5\" -H \"Authorization: Bearer JU-t61af8Wn2x9yMX9JPc21nulGv3AtOmxpy-KHuP9xfdcP66JY\")",
+      "Bash(python3 -c \"import sys,json; data=json.load\\(sys.stdin\\); [print\\(json.dumps\\({k:v for k,v in t.items\\(\\) if k not in [''''teams'''',''''expected_roster'''',''''matches'''']}, indent=2\\)\\) for t in data]\")",
+      "Bash(node -e \":*)",
+      "Bash(PYTHONUTF8=1 python scripts/migrate_db.py)",
+      "Bash(PYTHONUTF8=1 python scripts/fetch_cs.py)",
+      "Bash(python -c \":*)",
+      "Bash(npx next:*)",
+      "Bash(ls \"c:\\\\Users\\\\qgeor\\\\OneDrive\\\\Documents\\\\Esport\\\\web\\\\node_modules\\\\next\\\\dist\\\\docs\"\" 2>/dev/null || echo \"no docs \")",
+      "Bash(grep -r PageProps c:/Users/qgeor/OneDrive/Documents/Esport/web/node_modules/next/dist/docs/ --include=*.md -l)",
+      "Bash(grep -r \"AppRoutes\\\\|PageProps\" c:/Users/qgeor/OneDrive/Documents/Esport/web/node_modules/next/dist/ --include=*.d.ts -l)",
+      "Bash(python3 -c \":*)",
+      "Bash(sqlite3 dev.db \"SELECT league_name, league_logo_url, logo_url FROM Tournament WHERE league_name IS NOT NULL LIMIT 10;\")",
+      "Bash(find /c/Users/qgeor/OneDrive/Documents/Esport/web/app -type f \\\\\\(-name *.ts -o -name *.tsx -o -name *.json \\\\\\))"
+    ]
+  }
+}
